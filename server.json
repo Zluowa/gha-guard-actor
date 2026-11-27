@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Zluowa/gha-guard-actor",
+  "title": "GHAGuard — GitHub Actions Supply-Chain Security Auditor",
+  "description": "Zero-LLM deterministic GitHub Actions workflow security & supply-chain auditor (SARIF 2.1.0).",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/Zluowa/gha-guard-actor",
+  "repository": {
+    "url": "https://github.com/Zluowa/gha-guard-actor",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=zluowa~ghaguard-workflow-auditor"
+    }
+  ]
+}
