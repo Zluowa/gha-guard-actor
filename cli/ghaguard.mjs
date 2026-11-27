@@ -36,6 +36,30 @@ function collectWorkflowFiles(targetPath) {
 }
 
 const args = process.argv.slice(2);
+if (args.includes('--help') || args.includes('-h')) {
+  process.stdout.write(
+    [
+      'ghaguard v1.0.0 — Zero-dependency GitHub Actions Security & Supply-Chain Auditor',
+      '',
+      'Usage:',
+      '  ghaguard [target_dir_or_workflow.yml] [--sarif] [--markdown] [--strict-official]',
+      '',
+      'Options:',
+      '  --sarif            Output SARIF 2.1.0 JSON for GitHub Code Scanning',
+      '  --markdown         Output Markdown security scorecard for PR / Step Summary',
+      '  --strict-official  Treat unpinned official actions/* & github/* as HIGH severity',
+      '  -h, --help         Show this help message',
+      '',
+      'Exit codes:',
+      '  0  PASS (no CRITICAL or HIGH findings)',
+      '  1  FAIL (CRITICAL or HIGH findings detected)',
+      '  2  Invalid input or runtime error',
+      '',
+    ].join('\n')
+  );
+  process.exit(0);
+}
+
 const target = args.find((a) => !a.startsWith('--')) || '.';
 const wantSarif = args.includes('--sarif');
 const wantMarkdown = args.includes('--markdown');

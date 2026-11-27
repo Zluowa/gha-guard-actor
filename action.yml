@@ -1,5 +1,5 @@
 name: 'GHAGuard — GitHub Actions Security & Supply-Chain Auditor (SARIF)'
-description: 'Zero-dependency CI/CD security gate for .github/workflows/*.yml: catches Pwn Requests, script injection, unpinned actions, overbroad GITHUB_TOKEN permissions & hardcoded secrets.'
+description: 'Zero-dependency GitHub Actions security gate for pwn requests, script injection, unpinned actions, and permissions.'
 author: 'GHAGuard'
 branding:
   icon: 'lock'

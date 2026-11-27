@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-dogfood:
+    name: Test & GHAGuard Self-Audit (Node 24)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+
+      - name: Run full zero-dependency test suite
+        run: npm test
+
+      - name: Dogfood GHAGuard self-scan (strict-official + SARIF 2.1.0)
+        run: |
+          node cli/ghaguard.mjs . --strict-official --sarif > ghaguard-self.sarif
+          node cli/ghaguard.mjs . --strict-official --markdown >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload SARIF report artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ghaguard-self-sarif
+          path: ghaguard-self.sarif
+          retention-days: 14

@@ -397,3 +397,11 @@ test('gha-guard adversarial regressions: Pwn Request refs/pull & with-before-use
   assert.equal(qaRes.item.passed, true);
   assert.equal(qaRes.item.securityScore, 100);
 });
+
+test('gha-guard CLI --help prints usage and exits 0', () => {
+  const out = execFileSync(process.execPath, [path.join(ROOT, 'cli', 'ghaguard.mjs'), '--help'], {
+    encoding: 'utf8',
+  });
+  assert.match(out, /ghaguard v1\.0\.0/);
+  assert.match(out, /--strict-official/);
+});

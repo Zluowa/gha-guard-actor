@@ -6,6 +6,20 @@
   "bin": {
     "ghaguard": "./cli/ghaguard.mjs"
   },
+  "files": [
+    "cli/",
+    "src/",
+    "action.yml",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zluowa/gha-guard-actor.git"
+  },
+  "homepage": "https://github.com/Zluowa/gha-guard-actor#readme",
+  "bugs": {
+    "url": "https://github.com/Zluowa/gha-guard-actor/issues"
+  },
   "scripts": {
     "start": "node src/apify-actor.mjs",
     "test": "node --test test/*.test.mjs"
