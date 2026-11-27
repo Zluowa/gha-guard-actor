@@ -1,0 +1,21 @@
+{
+  "minimalMaxTotalChargeUsd": 0.06,
+  "events": {
+    "apify-actor-start": {
+      "eventTitle": "Actor Start (Platform Auto-Charged)",
+      "eventDescription": "Synthetic start event automatically billed by Apify to cover the first 5 seconds of platform compute. Never manually charged by actor code.",
+      "eventPriceUsd": 0.001
+    },
+    "workflow-security-audit": {
+      "eventTitle": "Single GitHub Actions Workflow Audit",
+      "eventDescription": "Charged once per valid GitHub Actions workflow YAML audit (10 supply-chain & injection rules, 0-100 Score, SARIF 2.1.0 & PR Markdown). Never charged on invalid or oversized input.",
+      "eventPriceUsd": 0.025
+    },
+    "workflow-bundle-audit": {
+      "eventTitle": "Repository GitHub Workflows Bundle Audit (Primary)",
+      "eventDescription": "Primary event. Charged once per valid multi-file workflow bundle (up to 100 .github/workflows/*.yml files) returning unified 0-100 Security Score, Grade A-F, findings, SARIF 2.1.0 & PR Markdown.",
+      "eventPriceUsd": 0.05,
+      "isPrimaryEvent": true
+    }
+  }
+}

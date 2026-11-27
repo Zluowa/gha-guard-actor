@@ -1,0 +1,26 @@
+{
+  "name": "ghaguard-workflow-auditor",
+  "version": "1.0.0",
+  "description": "Zero-dependency deterministic GitHub Actions workflow security & supply-chain auditor (SARIF 2.1.0 + PR Markdown + Apify PPE Actor).",
+  "type": "module",
+  "bin": {
+    "ghaguard": "./cli/ghaguard.mjs"
+  },
+  "scripts": {
+    "start": "node src/apify-actor.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "github-actions",
+    "security",
+    "supply-chain",
+    "sarif",
+    "ci-cd",
+    "apify-actor",
+    "mcp"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,54 @@
+{
+  "actorSpecification": 1,
+  "name": "ghaguard-workflow-auditor",
+  "title": "GHAGuard — GitHub Actions Security & Supply-Chain Auditor (SARIF 2.1.0)",
+  "description": "Zero-dependency deterministic security auditor for GitHub Actions workflows (.github/workflows/*.yml): catches pull_request_target Pwn Requests, script injection, unpinned third-party actions (SHA pinning), overbroad GITHUB_TOKEN permissions, hardcoded secrets, piped shell execution, exposed self-hosted runners, and missing job timeouts. Emits 0-100 Security Score, Grade A-F, SARIF 2.1.0, and GitHub PR Markdown.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../deploy/apify/STORE_README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "GHAGuard Workflow Audit Results",
+      "views": {
+        "overview": {
+          "title": "Audit Overview",
+          "transformation": {
+            "fields": [
+              "action",
+              "target",
+              "passed",
+              "securityScore",
+              "grade",
+              "findingCount",
+              "chargedEvent",
+              "chargedUsd",
+              "durationMs"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "action": { "label": "Action", "format": "text" },
+              "target": { "label": "Target", "format": "text" },
+              "passed": { "label": "Passed", "format": "boolean" },
+              "securityScore": { "label": "Score (0-100)", "format": "number" },
+              "grade": { "label": "Grade", "format": "text" },
+              "findingCount": { "label": "Findings", "format": "number" },
+              "chargedEvent": { "label": "PPE Event", "format": "text" },
+              "chargedUsd": { "label": "Charged (USD)", "format": "number" },
+              "durationMs": { "label": "Runtime (ms)", "format": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

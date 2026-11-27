@@ -1,0 +1,78 @@
+{
+  "title": "GHAGuard GitHub Actions Workflow Security Auditor Input",
+  "description": "Audit a public GitHub repository directly by owner/repo (zero-browser live fetch of .github/workflows/*.yml), a single offline workflow YAML, or a multi-file workflow bundle (up to 100 files, 1 MiB max) with deterministic SARIF 2.1.0 & PR Markdown output.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "action": {
+      "title": "Audit Action",
+      "type": "string",
+      "description": "Select 'audit-workflow' ($0.025, single YAML) or 'audit-workflow-bundle' ($0.05, supports one-click public githubRepo scan OR offline workflows array). Platform start event is $0.001 (5s free compute).",
+      "enum": ["audit-workflow", "audit-workflow-bundle"],
+      "default": "audit-workflow",
+      "prefill": "audit-workflow",
+      "editor": "select"
+    },
+    "githubRepo": {
+      "title": "Public GitHub Repository (One-Click Live Scan)",
+      "type": "string",
+      "description": "Optional for action='audit-workflow-bundle'. Public repo in 'owner/repo' or 'https://github.com/owner/repo' format (e.g. actions/checkout). Fetches up to 25 files from .github/workflows/*.{yml,yaml} over GitHub API with strict SSRF host pinning; 404/429/empty repos NEVER incur a billing event.",
+      "editor": "textfield"
+    },
+    "githubRef": {
+      "title": "Git Branch / Tag / Commit Ref (Optional)",
+      "type": "string",
+      "description": "Optional branch, tag, or commit SHA when scanning via githubRepo (defaults to the repository's default branch).",
+      "editor": "textfield"
+    },
+    "fileName": {
+      "title": "Workflow File Name",
+      "type": "string",
+      "description": "Logical file path shown in findings and SARIF locations (e.g. .github/workflows/ci.yml).",
+      "default": ".github/workflows/ci.yml",
+      "prefill": ".github/workflows/ci.yml",
+      "editor": "textfield"
+    },
+    "workflowContent": {
+      "title": "Workflow YAML Content",
+      "type": "string",
+      "description": "Raw UTF-8 YAML content of a GitHub Actions workflow file (required for action='audit-workflow').",
+      "editor": "textarea",
+      "prefill": "name: CI\non:\n  push:\n    branches: [main]\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11\n      - run: npm test\n"
+    },
+    "targetName": {
+      "title": "Bundle Target Name",
+      "type": "string",
+      "description": "Logical repository or bundle name shown in unified bundle reports (for action='audit-workflow-bundle').",
+      "editor": "textfield"
+    },
+    "workflows": {
+      "title": "Workflows Bundle Array (Offline Mode)",
+      "type": "array",
+      "description": "Offline array of { path, content } objects for action='audit-workflow-bundle' (1 to 100 workflow YAML files; alternative to githubRepo).",
+      "editor": "json"
+    },
+    "includeSarif": {
+      "title": "Include SARIF 2.1.0 Report",
+      "type": "boolean",
+      "description": "Attach a GitHub Code Scanning compatible SARIF 2.1.0 JSON report in the output.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeMarkdown": {
+      "title": "Include GitHub PR Markdown Summary",
+      "type": "boolean",
+      "description": "Attach a ready-to-post GitHub Pull Request / Step Summary Markdown scorecard.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "strictOfficialPinning": {
+      "title": "Strict SHA Pinning for Official actions/* & github/*",
+      "type": "boolean",
+      "description": "When true, elevates unpinned official actions/* and github/* tags from MEDIUM to HIGH severity.",
+      "default": false,
+      "editor": "checkbox"
+    }
+  },
+  "required": ["action"]
+}

@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GHAGuard Workflow Security Audit Output",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Audit Overview Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "report": {
+      "type": "string",
+      "title": "Full JSON / SARIF / Markdown Output",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

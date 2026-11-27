@@ -1,0 +1,58 @@
+name: 'GHAGuard — GitHub Actions Security & Supply-Chain Auditor (SARIF)'
+description: 'Zero-dependency CI/CD security gate for .github/workflows/*.yml: catches Pwn Requests, script injection, unpinned actions, overbroad GITHUB_TOKEN permissions & hardcoded secrets.'
+author: 'GHAGuard'
+branding:
+  icon: 'lock'
+  color: 'purple'
+
+inputs:
+  target:
+    description: 'Repository path or workflow file to audit.'
+    required: false
+    default: '.'
+  sarif-file:
+    description: 'Output path for SARIF 2.1.0 report.'
+    required: false
+    default: 'ghaguard.sarif'
+  strict-official:
+    description: 'Treat unpinned official actions/* and github/* references as HIGH severity (true/false).'
+    required: false
+    default: 'false'
+  fail-on-findings:
+    description: 'Fail the step when CRITICAL or HIGH findings exist (true/false).'
+    required: false
+    default: 'true'
+
+outputs:
+  sarif-file:
+    description: 'Path to generated SARIF 2.1.0 file.'
+    value: ${{ inputs.sarif-file }}
+  exit-code:
+    description: 'Numeric exit code (0 = clean, 1 = HIGH/CRITICAL findings).'
+    value: ${{ steps.audit.outputs.exit-code }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run GHAGuard workflow security audit
+      id: audit
+      shell: bash
+      env:
+        TARGET: ${{ inputs.target }}
+        SARIF_FILE: ${{ inputs.sarif-file }}
+        STRICT_OFFICIAL: ${{ inputs.strict-official }}
+        FAIL_ON_FINDINGS: ${{ inputs.fail-on-findings }}
+      run: |
+        set +e
+        EXTRA_FLAGS=""
+        if [ "$STRICT_OFFICIAL" = "true" ]; then EXTRA_FLAGS="--strict-official"; fi
+        node "${{ github.action_path }}/cli/ghaguard.mjs" "$TARGET" $EXTRA_FLAGS --sarif > "$SARIF_FILE"
+        EXIT_CODE=$?
+        echo "exit-code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+        if [ -n "$GITHUB_STEP_SUMMARY" ]; then
+          node "${{ github.action_path }}/cli/ghaguard.mjs" "$TARGET" $EXTRA_FLAGS --markdown >> "$GITHUB_STEP_SUMMARY" || true
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "_Need on-demand cloud / AI agent auditing via MCP? Invoke **GHAGuard** on Apify Store (\`mcp.apify.com\`)._" >> "$GITHUB_STEP_SUMMARY"
+        fi
+        if [ "$FAIL_ON_FINDINGS" = "true" ] && [ "$EXIT_CODE" -ne 0 ]; then exit "$EXIT_CODE"; fi
+        exit 0
