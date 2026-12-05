@@ -2,6 +2,7 @@
 
 [![Release](https://img.shields.io/github/v/release/Zluowa/gha-guard-actor?sort=semver)](https://github.com/Zluowa/gha-guard-actor/releases)
 [![CI](https://github.com/Zluowa/gha-guard-actor/actions/workflows/ci.yml/badge.svg)](https://github.com/Zluowa/gha-guard-actor/actions/workflows/ci.yml)
+[![M8ven Score](https://m8ven.ai/badge/mcp/zluowa/gha-guard-actor)](https://m8ven.ai/mcp/zluowa/gha-guard-actor)
 [![Node.js](https://img.shields.io/badge/Node.js-24%2B%20%7C%20Zero%20Deps-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![SARIF 2.1.0](https://img.shields.io/badge/SARIF-2.1.0%20Code%20Scanning-1f6feb)](https://docs.github.com/en/code-security/code-scanning)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Zluowa/gha-guard-actor)
@@ -9,6 +10,10 @@
 **Zero-dependency deterministic CI/CD security gate for `.github/workflows/*.yml`** — catches **Pwn Requests (`pull_request_target`)**, **script injection**, **unpinned third-party actions**, **overbroad `GITHUB_TOKEN` permissions**, and **hardcoded secrets** in sub-second execution with **SARIF 2.1.0** and **PR Markdown** scorecards.
 
 > Runs as a **Zero-Install CLI**, **GitHub Action**, and **Apify Store PPE Actor (`zluowa/ghaguard-workflow-auditor`)** built on pure `node:24-alpine` (`128–256 MB` RAM, zero headless browser, zero LLM hallucinations).
+>
+> **Companion Live x402 APIs (`$0.005` Base USDC / call — No API Key, No Signup)**:
+> - **MCP & Prompt Security (`mcpguard-x402-api.vercel.app`)**: Screen untrusted prompts (`POST /api/v1/screen-prompt`), audit/sanitize `mcp.json`, audit `AGENTS.md`/`SKILL.md`, and run agent cost/loop circuit-breakers — [OpenAPI](https://mcpguard-x402-api.vercel.app/openapi.json) · [llms.txt](https://mcpguard-x402-api.vercel.app/llms.txt) · [`/.well-known/x402`](https://mcpguard-x402-api.vercel.app/.well-known/x402)
+> - **Domain GEO/WebSec & x402 Trust Verifier (`agentready-websec-x402-api.vercel.app`)**: Audit public domains (`POST /api/v1/audit-domain`) or verify any x402 endpoint before paying (`POST /api/v1/audit-x402`) — [OpenAPI](https://agentready-websec-x402-api.vercel.app/openapi.json) · [llms.txt](https://agentready-websec-x402-api.vercel.app/llms.txt)
 
 ---
 
